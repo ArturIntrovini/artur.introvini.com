@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mario Tennis GBC — Level-Up RE | Artur Introvini</title>
+  <title>Mario Tennis GBC: the level-up system, decoded | Artur Introvini</title>
   <meta name="description" content="Reverse engineered stat/level-up system for Mario Tennis GBC. Includes interactive stat calculator and build optimizer.">
   <link rel="stylesheet" href="css/style.css?v=9">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
@@ -26,6 +26,15 @@
     .project-intro h1 { font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 700; margin-bottom: 0.5rem; }
     .project-intro .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 1rem; }
     .project-intro p { color: var(--muted); font-size: 0.95rem; line-height: 1.7; max-width: 680px; }
+
+    .how { margin-top: 1.25rem; max-width: 680px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 0.75rem 1.25rem; }
+    .how summary { cursor: pointer; font-weight: 600; color: var(--text); }
+    .how[open] summary { margin-bottom: 0.75rem; }
+    .how h3 { font-size: 0.8rem; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); margin: 1.25rem 0 0.5rem; }
+    .how ul, .how ol { padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+    .how li { color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+    .how strong { color: var(--text); font-weight: 600; }
+    .how p + p, .how ol + p { margin-top: 0.75rem; }
 
     .tool-tabs {
       display: flex;
@@ -412,9 +421,44 @@
   </a>
 
   <div class="project-intro">
-    <h1>Mario Tennis GBC — Level-Up System RE</h1>
-    <p class="subtitle">Reverse engineered from the USA ROM</p>
+    <h1>Mario Tennis GBC: the level-up system, decoded</h1>
+    <p class="subtitle">Reverse engineered from a ROM dumped from my own cartridge · May 2026</p>
     <p>The four RPG characters (Alex, Harry, Nina, Kate) each have 11 substats shown on a 1-10 scale. On level-up you pick a category (Spin, Power, Control, Speed) to invest in. Stats are not stored directly; they are recomputed from your category investments and each character's hidden threshold table every time the game recalculates. The "stat decay" community players observe is a natural consequence of this formula, not a separate mechanic.</p>
+
+    <details class="how">
+      <summary>How it was done</summary>
+
+      <p>Three days, seven working sessions, alternating between reading the game's code and watching it run.</p>
+
+      <h3>Tools</h3>
+      <ul>
+        <li><strong>Ghidra</strong> with the <strong>GhidraBoy</strong> extension, for disassembly and decompilation of the Game Boy Color's SM83 CPU.</li>
+        <li><strong>GhidraMCP</strong> connected to <strong>Claude Code</strong>, so the AI could decompile functions, follow cross-references and rename symbols in Ghidra directly. GhidraMCP is LaurieWired's bridge; I set it up by hand from its 1.4 release, before it shipped as part of a ready-made reverse-engineering bundle.</li>
+        <li><strong>BGB</strong>, a high-accuracy emulator, for memory searches and write watchpoints on the running game.</li>
+      </ul>
+
+      <h3>The loop</h3>
+      <p>The AI walked the code statically and flagged the exact bytes or memory addresses that needed checking at runtime. I checked them in the emulator and reported back, and the analysis continued from confirmed ground truth.</p>
+
+      <h3>Milestones</h3>
+      <ol>
+        <li>Mapped the engine and decoded its cross-bank call trampoline, which every function in the level-up system goes through.</li>
+        <li>Found the 11 substats in memory with emulator searches, plus a second block holding the up/down arrows on the level-up screen. Whatever wrote those arrows had to be the stat algorithm.</li>
+        <li>Traced the level-up screen's call flow back from those addresses.</li>
+        <li>Found the function that recomputes every stat from scratch, and with it the formula and the equipment system.</li>
+        <li>Read all four characters' threshold tables (44 arrays) straight out of the ROM file.</li>
+        <li>Resolved a call the decompiler couldn't follow by reading its two hidden inline bytes from the ROM. It led to the arrow preview, which simulates the real spend on a copy of the character and then rolls everything back.</li>
+        <li>Matched each character to their internal type from their starting stats on fresh saves. The first guess had two of them swapped.</li>
+      </ol>
+      <p>Finally, the formula was checked against the running game, which caught an off-by-one in the first version.</p>
+
+      <h3>What came out of it</h3>
+      <ul>
+        <li>An exact model of every displayed stat, for every character, at every point distribution, including equipment.</li>
+        <li>"Stat decay" explained: there is no decay routine. Every level adds a penalty to the categories you didn't invest in.</li>
+        <li>Each character's hidden affinities, measured. For example, Harry needs 17 straight points in Speed to max it, the hardest grind in the game; no other character needs more than 13 anywhere.</li>
+      </ul>
+    </details>
   </div>
 
   <div class="tool-tabs" role="tablist">
