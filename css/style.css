@@ -276,6 +276,28 @@ main {
   flex: 1;
 }
 
+.project-card .status {
+  align-self: flex-start;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.project-card .highlights {
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.project-card .highlights li {
+  font-size: 0.825rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
 .tag-list {
   display: flex;
   flex-wrap: wrap;
@@ -577,3 +599,7 @@ main {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Cards with a highlights list: the list, not the summary, takes the spare height */
+.project-card p:has(+ .highlights) { flex: none; }
+.project-card .highlights { flex: 1; }

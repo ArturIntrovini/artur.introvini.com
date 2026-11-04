@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Artur Introvini</title>
   <meta name="description" content="Software Engineer.">
-  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/style.css?v=9">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
   <script>(function(){var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.classList.add(t);}());</script>
 </head>
@@ -55,10 +55,99 @@
   <div id="projects" class="page" hidden>
     <div class="page-header">
       <h1>Projects</h1>
-      <p>Things I've built or contributed to.</p>
+      <p>Things I've built or contributed to. Most of the code is private for now; happy to walk through any of it.</p>
     </div>
 
     <div class="projects-grid">
+
+      <div class="project-card">
+        <span class="status">In production · active</span>
+        <h3>Leo BOTrato</h3>
+        <p>A Discord bot that tracks a friend group's Dota 2 matches and follows Leo's games live. It started as a vibe-coded monolith and is being rebuilt as a deliberately designed system, with every decision written down.</p>
+        <ul class="highlights">
+          <li>488 tests, a linter and a type checker gate every push, in the same container on the laptop, the server and CI</li>
+          <li>11 Architecture Decision Records and a C4 architecture model</li>
+          <li>Runs on a home Linux server with staging, nightly backups and a down alert</li>
+          <li>Stats hub, scheduled digests, live match messages and streaming, in English and Portuguese</li>
+        </ul>
+        <div class="tag-list">
+          <span class="tag">Python</span>
+          <span class="tag">SQLite</span>
+          <span class="tag">GitHub Actions</span>
+          <span class="tag">Docker</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <span class="status">Prototype validated · paused</span>
+        <h3>Scout XIV</h3>
+        <p>A wireless controller for Final Fantasy XIV: firmware, web configurator, PCB and shell design. Built on the open-source GP2040-CE firmware; the wireless link, device roles, PS5 dock, configurator redesign and hardware are my additions.</p>
+        <ul class="highlights">
+          <li>Wireless link tested on hardware: about 7 m across two floors, adding about 0.25 ms</li>
+          <li>Gamepad and keyboard at the same time, verified in game; PS5 console authentication working</li>
+          <li>Six written analyses before the first code change; every phase tested on hardware before merging, with CI on every PR</li>
+          <li>Dock PCB designed in KiCad, controller shell in CAD</li>
+        </ul>
+        <div class="tag-list">
+          <span class="tag">C++</span>
+          <span class="tag">RP2040</span>
+          <span class="tag">nRF24</span>
+          <span class="tag">React</span>
+          <span class="tag">KiCad</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <span class="status">Live</span>
+        <h3><a href="food-map.html">Food Map 3D</a></h3>
+        <p>An interactive 3D map of 138 Brazilian foods, plotted by how filling, how glycemic and how cheap they are, with prices from Mato Grosso do Sul.</p>
+        <ul class="highlights">
+          <li>"Lenses" put all three axes on one consistent basis: same volume, same calories or a typical portion</li>
+          <li>A Pareto view highlights the foods nothing else beats on all three axes at once</li>
+          <li>One self-contained file: no server, works on phones</li>
+        </ul>
+        <div class="tag-list">
+          <span class="tag">JavaScript</span>
+          <span class="tag">three.js</span>
+          <span class="tag">Data viz</span>
+        </div>
+        <div class="project-links">
+          <a href="food-map.html">Open the map</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <span class="status">In daily use</span>
+        <h3>Concierge</h3>
+        <p>A local advisor that chooses AI models from evidence instead of hype, and answers questions like "would 48 GB of VRAM be enough?"</p>
+        <ul class="highlights">
+          <li>AI news is used only to discover models; the facts come from LMArena rankings, the HuggingFace and GitHub APIs, and reports from people running them</li>
+          <li>Hype sources can only file claims, never facts; 584 models tracked across 12 categories</li>
+          <li>Runs fully locally on Ollama and refreshes daily</li>
+        </ul>
+        <div class="tag-list">
+          <span class="tag">Python</span>
+          <span class="tag">SQLite</span>
+          <span class="tag">Ollama</span>
+          <span class="tag">LLM pipelines</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <span class="status">In production</span>
+        <h3>AI customer-service assistant</h3>
+        <p>An early-stage startup with friends, building AI products for small businesses. The first target client is a music school (instrument and singing lessons).</p>
+        <ul class="highlights">
+          <li>A WhatsApp assistant on the Claude API, with an admin panel for the front desk</li>
+          <li>My part: conversation QA for each release, logging bugs, gaps and suggestions, then a merged fix based on the findings</li>
+        </ul>
+        <div class="tag-list">
+          <span class="tag">Claude API</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">React</span>
+          <span class="tag">Firebase</span>
+        </div>
+      </div>
 
       <div class="project-card">
         <h3><a href="mario-tennis-gbc.html">Mario Tennis GBC — Level-Up System RE</a></h3>
