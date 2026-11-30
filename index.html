@@ -98,6 +98,26 @@
       </div>
 
       <div class="project-card">
+        <span class="status">In development</span>
+        <h3><a href="snes-sandbox.html">Original SNES game: movement sandbox</a></h3>
+        <p>An original Super Nintendo game, in development. Its movement sandbox runs in the browser: the same Rust game core as the native build, compiled to WebAssembly.</p>
+        <ul class="highlights">
+          <li>A no_std, heap-free, fixed-point Rust core with a renderer that reproduces the SNES picture pixel for pixel</li>
+          <li>Recorded replays give the same state hash in every build, the WebAssembly one included</li>
+          <li>Cart audio mixed in software: ADPCM clips, music sections switched by game events</li>
+        </ul>
+        <div class="tag-list">
+          <span class="tag">Rust</span>
+          <span class="tag">WebAssembly</span>
+          <span class="tag">65816</span>
+          <span class="tag">SNES</span>
+        </div>
+        <div class="project-links">
+          <a href="snes-sandbox.html">Play the sandbox</a>
+        </div>
+      </div>
+
+      <div class="project-card">
         <span class="status">Complete</span>
         <h3><a href="mario-tennis-gbc.html">Mario Tennis GBC: the level-up system, decoded</a></h3>
         <p>Reverse engineered the hidden stat system of a 2001 Game Boy Color game from my own cartridge, and turned it into a calculator and build optimizer players can use.</p>
