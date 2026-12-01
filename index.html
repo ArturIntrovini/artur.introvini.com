@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Artur Introvini</title>
   <meta name="description" content="Software Engineer.">
-  <link rel="stylesheet" href="css/style.css?v=9">
+  <link rel="stylesheet" href="css/style.css?v=10">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
   <script>(function(){var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.classList.add(t);}());</script>
 </head>
@@ -55,140 +55,65 @@
   <div id="projects" class="page" hidden>
     <div class="page-header">
       <h1>Projects</h1>
-      <p>Things I've built or contributed to. Most of the code is private for now; happy to walk through any of it.</p>
+      <p>Things I've built or contributed to. Click a project for the details. Most of the code is private for now; happy to walk through any of it.</p>
     </div>
 
     <div class="projects-grid">
 
       <div class="project-card">
         <span class="status">In production · active</span>
-        <h3>Leo BOTrato</h3>
-        <p>A Discord bot that tracks a friend group's Dota 2 matches and follows Leo's games live. It started as a vibe-coded monolith and is being rebuilt as a deliberately designed system, with every decision written down.</p>
-        <ul class="highlights">
-          <li>488 tests, a linter and a type checker gate every push, in the same container on the laptop, the server and CI</li>
-          <li>11 Architecture Decision Records and a C4 architecture model</li>
-          <li>Runs on a home Linux server with staging, nightly backups and a down alert</li>
-          <li>Stats hub, scheduled digests, live match messages and streaming, in English and Portuguese</li>
-        </ul>
-        <div class="tag-list">
-          <span class="tag">Python</span>
-          <span class="tag">SQLite</span>
-          <span class="tag">GitHub Actions</span>
-          <span class="tag">Docker</span>
-        </div>
+        <h3><a href="projects/leo-botrato.html">Leo BOTrato</a></h3>
+        <p>A Discord bot that tracks a friend group's Dota 2 matches and follows games live, rebuilt from a vibe-coded monolith into a designed system.</p>
+        <div class="tag-list"><span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span></div>
+        <span class="more">Details &rarr;</span>
       </div>
 
       <div class="project-card">
         <span class="status">Platform stage · in development</span>
-        <h3>SNES God Cartridge</h3>
-        <p>A custom Super Nintendo cartridge with a modern microcontroller inside that runs the game, while the stock console works as the screen and speaker. It is also a platform: later games can be added, and a native PC build of the same game core is planned for Steam. I am building every layer: the electronics design, the cart firmware, the code the console itself runs, the game core and the tooling.</p>
-        <ul class="highlights">
-          <li>Electronics: an RP2350B microcontroller on the console's cartridge bus and a wireless radio, chosen from written comparisons. The boards are still in Canada, so the game is built first against a model of the cartridge inside a forked emulator</li>
-          <li>Firmware and software across four layers: 65816 assembly on the console, C cart firmware, a heap-free fixed-point Rust game core, and Python asset tools fed by PNG and Tiled files</li>
-          <li>Verified without hardware: 11 recorded replays give the same state hash on the emulator, an emulated RP2350, the PC build and the browser build, and cycle budgets measured from them fail the build when exceeded</li>
-          <li>Run as a written process: 62 Architecture Decision Records, 130+ issues grouped into epics and stories, one squash-merged pull request per issue, and AI coding agents working under written rules, with my sign-off on every decision and on how the game feels</li>
-        </ul>
-        <div class="tag-list">
-          <span class="tag">Rust</span>
-          <span class="tag">C</span>
-          <span class="tag">65816 assembly</span>
-          <span class="tag">RP2350</span>
-          <span class="tag">WebAssembly</span>
-        </div>
-        <div class="project-links">
-          <a href="snes-sandbox.html">Play the movement sandbox</a>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <span class="status">Prototype validated · paused</span>
-        <h3>Scout XIV</h3>
-        <p>A wireless controller for Final Fantasy XIV: firmware, web configurator, PCB and shell design. Built on the open-source GP2040-CE firmware; the wireless link, device roles, PS5 dock, configurator redesign and hardware are my additions.</p>
-        <ul class="highlights">
-          <li>Wireless link tested on hardware: about 7 m across two floors, adding about 0.25 ms</li>
-          <li>Gamepad and keyboard at the same time, verified in game; PS5 console authentication working</li>
-          <li>Six written analyses before the first code change; every phase tested on hardware before merging, with CI on every PR</li>
-          <li>Dock PCB designed in KiCad, controller shell in CAD</li>
-        </ul>
-        <div class="tag-list">
-          <span class="tag">C++</span>
-          <span class="tag">RP2040</span>
-          <span class="tag">nRF24</span>
-          <span class="tag">React</span>
-          <span class="tag">KiCad</span>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <span class="status">Complete</span>
-        <h3><a href="mario-tennis-gbc.html">Mario Tennis GBC: the level-up system, decoded</a></h3>
-        <p>Reverse engineered the hidden stat system of a 2001 Game Boy Color game from my own cartridge, and turned it into a calculator and build optimizer players can use.</p>
-        <ul class="highlights">
-          <li>An exact formula for all 11 stats of all 4 characters, equipment included, checked against the running game</li>
-          <li>Showed that the "stat decay" players had noticed for years isn't a separate mechanic: it falls out of the formula</li>
-          <li>Static analysis in Ghidra driven by Claude Code through GhidraMCP, with runtime checks in an emulator</li>
-        </ul>
-        <div class="tag-list">
-          <span class="tag">Reverse engineering</span>
-          <span class="tag">Ghidra</span>
-          <span class="tag">MCP</span>
-          <span class="tag">JavaScript</span>
-        </div>
-        <div class="project-links">
-          <a href="mario-tennis-gbc.html">Open the calculator</a>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <span class="status">Live</span>
-        <h3><a href="food-map.html">Food Map 3D</a></h3>
-        <p>An interactive 3D map of 138 Brazilian foods, plotted by how filling, how glycemic and how cheap they are, with prices from Mato Grosso do Sul.</p>
-        <ul class="highlights">
-          <li>"Lenses" put all three axes on one consistent basis: same volume, same calories or a typical portion</li>
-          <li>A Pareto view highlights the foods nothing else beats on all three axes at once</li>
-          <li>One self-contained file: no server, works on phones</li>
-        </ul>
-        <div class="tag-list">
-          <span class="tag">JavaScript</span>
-          <span class="tag">three.js</span>
-          <span class="tag">Data viz</span>
-        </div>
-        <div class="project-links">
-          <a href="food-map.html">Open the map</a>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <span class="status">Working</span>
-        <h3>Concierge</h3>
-        <p>A local advisor that chooses AI models from evidence instead of hype, and answers questions like "would 48 GB of VRAM be enough?"</p>
-        <ul class="highlights">
-          <li>AI news is used only to discover models; the facts come from LMArena rankings, the HuggingFace and GitHub APIs, and reports from people running them</li>
-          <li>Hype sources can only file claims, never facts; 584 models tracked across 12 categories</li>
-          <li>Runs fully locally on Ollama, with no paid API calls</li>
-        </ul>
-        <div class="tag-list">
-          <span class="tag">Python</span>
-          <span class="tag">SQLite</span>
-          <span class="tag">Ollama</span>
-          <span class="tag">LLM pipelines</span>
-        </div>
+        <h3><a href="projects/snes-god-cartridge.html">SNES God Cartridge</a></h3>
+        <p>A custom Super Nintendo cartridge with a microcontroller inside, and the original game that runs on it: electronics, firmware, assembly, Rust and a playable browser demo.</p>
+        <div class="tag-list"><span class="tag">Rust</span><span class="tag">C</span><span class="tag">65816 assembly</span><span class="tag">RP2350</span><span class="tag">WebAssembly</span></div>
+        <span class="more">Details &rarr;</span>
       </div>
 
       <div class="project-card">
         <span class="status">In design</span>
-        <h3>Project Constellation</h3>
-        <p>The first original game for the god cartridge: an action platformer with metroidvania structure, and the first of a series. This repository holds what the game is (world, characters, armors, progression, bosses and story), while the engine and the game's code stay with the cartridge project.</p>
-        <ul class="highlights">
-          <li>Design turned into decisions: raw voice notes kept untouched as dated sources, organized into 14 design documents and a game glossary, then settled as 10 decision records</li>
-          <li>Open questions charted as a map of tickets and settled one at a time, each answer recorded before the next question</li>
-          <li>A clear hand-off: every accepted game decision becomes an implementation story in the engine repository, linked across the two, and the playable sandbox is used to check how it feels</li>
-        </ul>
-        <div class="tag-list">
-          <span class="tag">Game design</span>
-          <span class="tag">ADRs</span>
-          <span class="tag">Project planning</span>
-        </div>
+        <h3><a href="projects/project-constellation.html">Project Constellation</a></h3>
+        <p>The design of the first game for the cartridge: an action platformer with metroidvania structure, turned from voice notes into recorded decisions.</p>
+        <div class="tag-list"><span class="tag">Game design</span><span class="tag">ADRs</span><span class="tag">Project planning</span></div>
+        <span class="more">Details &rarr;</span>
+      </div>
+
+      <div class="project-card">
+        <span class="status">Prototype validated · paused</span>
+        <h3><a href="projects/scout-xiv.html">Scout XIV</a></h3>
+        <p>A wireless controller for Final Fantasy XIV: firmware, web configurator, PCB and shell design, built on open-source GP2040-CE.</p>
+        <div class="tag-list"><span class="tag">C++</span><span class="tag">RP2040</span><span class="tag">nRF24</span><span class="tag">React</span><span class="tag">KiCad</span></div>
+        <span class="more">Details &rarr;</span>
+      </div>
+
+      <div class="project-card">
+        <span class="status">Complete</span>
+        <h3><a href="projects/mario-tennis-gbc.html">Mario Tennis GBC: the level-up system, decoded</a></h3>
+        <p>Reverse engineered the hidden stat system of a 2001 Game Boy Color game and turned it into a calculator and build optimizer players can use.</p>
+        <div class="tag-list"><span class="tag">Reverse engineering</span><span class="tag">Ghidra</span><span class="tag">MCP</span><span class="tag">JavaScript</span></div>
+        <span class="more">Details &rarr;</span>
+      </div>
+
+      <div class="project-card">
+        <span class="status">Live</span>
+        <h3><a href="projects/food-map-3d.html">Food Map 3D</a></h3>
+        <p>An interactive 3D map of 138 Brazilian foods, plotted by how filling, how glycemic and how cheap they are.</p>
+        <div class="tag-list"><span class="tag">JavaScript</span><span class="tag">three.js</span><span class="tag">Data viz</span></div>
+        <span class="more">Details &rarr;</span>
+      </div>
+
+      <div class="project-card">
+        <span class="status">Working</span>
+        <h3><a href="projects/concierge.html">Concierge</a></h3>
+        <p>A local advisor that chooses AI models from evidence instead of hype.</p>
+        <div class="tag-list"><span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">Ollama</span><span class="tag">LLM pipelines</span></div>
+        <span class="more">Details &rarr;</span>
       </div>
 
     </div>

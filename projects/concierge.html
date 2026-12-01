@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Concierge | Artur Introvini</title>
+  <meta name="description" content="A local advisor that chooses AI models from evidence instead of hype.">
+  <link rel="stylesheet" href="../css/style.css?v=10">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <script>(function(){var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.classList.add(t);}());</script>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<nav aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-brand">artur<span>.</span>introvini</a>
+    <ul class="nav-links" role="list">
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+    <button id="burger" class="burger" aria-label="Open navigation menu" aria-expanded="false">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
+      </svg>
+    </button>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode">
+      <svg class="icon-sun icon-other" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364-.707.707M6.343 17.657l-.707.707m12.728 0-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/>
+      </svg>
+      <svg class="icon-moon icon-current" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"/>
+      </svg>
+    </button>
+  </div>
+  <div id="mobile-menu" class="mobile-menu" hidden>
+    <ul role="list">
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main-content">
+<div class="project-page">
+
+  <a href="../index.html#projects" class="back-link">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/></svg>
+    Back to Projects
+  </a>
+
+  <header class="detail-intro">
+    <span class="detail-status">Working</span>
+    <h1>Concierge</h1>
+    <p class="detail-lead">A local advisor that picks AI models from evidence instead of hype, and answers hardware questions such as "would 48 GB of VRAM be enough?"</p>
+    <div class="tag-list"><span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">Ollama</span><span class="tag">LLM pipelines</span></div>
+  </header>
+
+  <div class="stat-grid"><div class="stat"><b>584</b><span>models tracked</span></div><div class="stat"><b>12</b><span>categories</span></div><div class="stat"><b>2 to 20</b><span>8 GB-fitting text models found by the second discovery pass</span></div></div>
+
+  <section class="section detail-body">
+    <h2 class="section-title">How it decides</h2>
+<ul>
+  <li>An AI-news YouTube channel is used only to discover models. The facts come from sources that return numbers: LMArena Elo (blind human preference), the HuggingFace and GitHub APIs (file sizes, licenses) and reports from people running models locally.</li>
+  <li>A tiered trust model: hype sources can only file claims, never facts, and model cards and READMEs are classified as vendor material.</li>
+  <li>Two-pass discovery: trending models per task, plus the most-downloaded GGUF repositories.</li>
+  <li>A full quantization ladder for each model, so it can say what a bigger GPU actually buys you.</li>
+</ul>
+  </section>
+
+  <section class="section detail-body">
+    <h2 class="section-title">What I measured</h2>
+<ul>
+  <li>53% of HuggingFace trending results were derivatives (quantizations and LoRAs), against 2% of the channel's. They are labelled, not hidden.</li>
+  <li>The second discovery pass raised the 8 GB-fitting text models it found from 2 to 20.</li>
+  <li>Name matching is deliberately conservative: 5 confident resolutions rather than 20 with four wrong.</li>
+</ul>
+  </section>
+
+  <section class="section detail-body">
+    <h2 class="section-title">How it runs</h2>
+<p>Entirely locally on Ollama, with no paid API calls. It is used as a Claude Code skill, so a coding agent can ask it which model to use for a task and a VRAM budget.</p>
+  </section>
+
+  <section class="section detail-body">
+    <h2 class="section-title">What it shows</h2>
+<p>AI fluency, judging sources critically and data-pipeline design. <strong>Status:</strong> working.</p>
+  </section>
+
+  <p class="detail-note">Most of the code is private for now; I'm happy to walk through any of it. <a href="../index.html#contact">Get in touch</a>.</p>
+
+</div>
+</main>
+
+<script src="../js/nav.js"></script>
+
+</body>
+</html>

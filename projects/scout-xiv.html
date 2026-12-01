@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scout XIV | Artur Introvini</title>
+  <meta name="description" content="A wireless controller for Final Fantasy XIV: firmware, web configurator, PCB and shell design, built on open-source GP2040-CE.">
+  <link rel="stylesheet" href="../css/style.css?v=10">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <script>(function(){var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.classList.add(t);}());</script>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<nav aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-brand">artur<span>.</span>introvini</a>
+    <ul class="nav-links" role="list">
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+    <button id="burger" class="burger" aria-label="Open navigation menu" aria-expanded="false">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
+      </svg>
+    </button>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode">
+      <svg class="icon-sun icon-other" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364-.707.707M6.343 17.657l-.707.707m12.728 0-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/>
+      </svg>
+      <svg class="icon-moon icon-current" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"/>
+      </svg>
+    </button>
+  </div>
+  <div id="mobile-menu" class="mobile-menu" hidden>
+    <ul role="list">
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main-content">
+<div class="project-page">
+
+  <a href="../index.html#projects" class="back-link">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/></svg>
+    Back to Projects
+  </a>
+
+  <header class="detail-intro">
+    <span class="detail-status">Prototype validated · paused</span>
+    <h1>Scout XIV</h1>
+    <p class="detail-lead">A custom wireless game controller for Final Fantasy XIV, covering firmware, a web configurator, the PCB and the shell design.</p>
+    <div class="tag-list"><span class="tag">C++</span><span class="tag">RP2040</span><span class="tag">nRF24</span><span class="tag">React</span><span class="tag">KiCad</span></div>
+  </header>
+
+  <div class="stat-grid"><div class="stat"><b>0.25 ms</b><span>added by the wireless link</span></div><div class="stat"><b>7 m</b><span>tested across two floors</span></div><div class="stat"><b>6</b><span>analyses before the first code change</span></div><div class="stat"><b>16</b><span>pages in the web configurator</span></div></div>
+
+  <section class="section detail-body">
+    <h2 class="section-title">Built on open source</h2>
+<p>Scout XIV is built on <strong>GP2040-CE</strong>, an MIT-licensed open-source controller firmware. The base firmware is not my work. What I added: the wireless link, the device roles, the PS5 dock, the redesign of the configurator, and all of the hardware.</p>
+  </section>
+
+  <section class="section detail-body">
+    <h2 class="section-title">What it does</h2>
+<ul>
+  <li>RP2040 firmware with an nRF24L01+ wireless link. One firmware image acts as a controller or as the receiver, chosen in the configurator.</li>
+  <li>Presents as a gamepad and a keyboard at the same time, for FFXIV's mix of controller and keyboard input. Works on PC and, through a dock with console authentication, on PlayStation 5.</li>
+  <li>Two-way radio: acknowledgements and rumble travel back to the controller.</li>
+  <li>FFXIV features: paddles, a numpad, cross-hotbar macros and conditional turbo.</li>
+  <li>An embedded React web configurator (16 pages), redesigned with a setup homepage, presets and simplified settings, and rebranded as Scout Firmware.</li>
+</ul>
+  </section>
+
+  <section class="section detail-body">
+    <h2 class="section-title">How it was validated</h2>
+<p>Phase 0 was six written analyses (hot path, USB stack, build, latency, resources and a risk register) before any code changed. After that, every phase was planned, validated on hardware and only then merged.</p>
+<ul>
+  <li>Wireless chain tested on hardware, controller to receiver to PC, across about 7 m and two floors, adding about 0.25 ms.</li>
+  <li>PS5 gamepad and console authentication on a single microcontroller, validated on hardware in June 2026. Gamepad and keyboard together, verified in FFXIV.</li>
+  <li>Latency work: USB start-of-frame staging validated in Street Fighter 6, plus an optional overclock.</li>
+  <li>CI builds the firmware for several boards and the web configurator on every pull request, and all pull requests were green. Tagged <code>v0.1.0</code>.</li>
+  <li>Real bugs found and fixed: an out-of-bounds pin write from an unsigned offset, and clone nRF24 chips that need an extra activation command.</li>
+</ul>
+  </section>
+
+  <section class="section detail-body">
+    <h2 class="section-title">Hardware</h2>
+<p>The dock's schematic and board were designed in KiCad, partly through an AI-driven KiCad tool server. The controller's chassis was designed in CAD as 3D-printable shells; they have not been printed yet.</p>
+  </section>
+
+  <section class="section detail-body">
+    <h2 class="section-title">Where it stands</h2>
+<p>The firmware feature set is done and validated on breadboard prototypes. The project is paused for a move; the dock hardware, the printed controller and hardening are next.</p>
+<p>It shows product design across hardware and software, planning discipline, hardware validation, and getting a complex multi-part product to work.</p>
+  </section>
+
+  <p class="detail-note">Most of the code is private for now; I'm happy to walk through any of it. <a href="../index.html#contact">Get in touch</a>.</p>
+
+</div>
+</main>
+
+<script src="../js/nav.js"></script>
+
+</body>
+</html>

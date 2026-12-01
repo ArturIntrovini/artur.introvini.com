@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Constellation | Artur Introvini</title>
+  <meta name="description" content="The design of the first game for the cartridge: an action platformer with metroidvania structure, turned from voice notes into recorded decisions.">
+  <link rel="stylesheet" href="../css/style.css?v=10">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <script>(function(){var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.classList.add(t);}());</script>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<nav aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-brand">artur<span>.</span>introvini</a>
+    <ul class="nav-links" role="list">
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+    <button id="burger" class="burger" aria-label="Open navigation menu" aria-expanded="false">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
+      </svg>
+    </button>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode">
+      <svg class="icon-sun icon-other" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364-.707.707M6.343 17.657l-.707.707m12.728 0-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/>
+      </svg>
+      <svg class="icon-moon icon-current" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"/>
+      </svg>
+    </button>
+  </div>
+  <div id="mobile-menu" class="mobile-menu" hidden>
+    <ul role="list">
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main-content">
+<div class="project-page">
+
+  <a href="../index.html#projects" class="back-link">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/></svg>
+    Back to Projects
+  </a>
+
+  <header class="detail-intro">
+    <span class="detail-status">In design</span>
+    <h1>Project Constellation</h1>
+    <p class="detail-lead">The design of the first original game for the god cartridge: an action platformer with metroidvania structure, and the first of a series. This repository holds what the game is. The engine and the game's code stay with the cartridge project.</p>
+    <div class="tag-list"><span class="tag">Game design</span><span class="tag">ADRs</span><span class="tag">Project planning</span></div>
+    <div class="btn-group detail-actions"><a class="btn btn-secondary" href="snes-god-cartridge.html">The cartridge project</a><a class="btn btn-secondary" href="../snes-sandbox.html">Play the movement sandbox</a></div>
+  </header>
+
+  <div class="stat-grid"><div class="stat"><b>10</b><span>decision records</span></div><div class="stat"><b>14</b><span>design documents</span></div><div class="stat"><b>37</b><span>tickets</span></div></div>
+
+  <section class="section detail-body">
+    <h2 class="section-title">What the repository holds</h2>
+<p>The world, characters, armors, progression, bosses, music and story of the game, written down so that decisions can be traced. Game terms live in a single glossary. Game code stays in <a href="snes-god-cartridge.html">SNES God Cartridge</a> until the cartridge's limits (area sizes, loading speed, traversal speed) have been benchmarked, because SNES games are tightly coupled to their hardware.</p>
+  </section>
+
+  <section class="section detail-body">
+    <h2 class="section-title">From voice notes to decisions</h2>
+<p>The raw input is my voice notes and their transcripts, kept unedited and dated. They are organized into design notes, which count as directions, not decisions. A decision becomes a dated decision record that points to the issue it settled.</p>
+<p>Records are amended instead of silently overridden. For example, after trying the movement sandbox I moved the wall moves out of the starting kit and into the first leg upgrade of the armors, and the original decision record carries that amendment and its reason.</p>
+  </section>
+
+  <section class="section detail-body">
+    <h2 class="section-title">Settling one question at a time</h2>
+<p>Open design questions are charted as a map of tickets. Each is settled in a short decision session, one question per turn with a recommendation attached, and every question says what a player would notice: how it changes feel, pacing, exploration or difficulty. The answer is recorded before the next question starts.</p>
+  </section>
+
+  <section class="section detail-body">
+    <h2 class="section-title">The boundary with the engine</h2>
+<ul>
+  <li>When a game decision is accepted, the same session writes the implementation story in the engine repository, linked across the two repositories with a native blocked-by link.</li>
+  <li>A hardware limit nobody has measured is an open question, not a guess: it becomes a ticket that points at engine work.</li>
+  <li>A game decision that conflicts with a platform decision says so and reopens it, instead of overriding it.</li>
+  <li>Gameplay prototypes live in the engine repository, so a design can be checked in the playable sandbox.</li>
+</ul>
+  </section>
+
+  <section class="section detail-body">
+    <h2 class="section-title">Where it stands</h2>
+<p>In design. The repository has no game code of its own; the first playable is the movement sandbox in the cartridge project. The story, characters and world details are kept private for now.</p>
+  </section>
+
+  <p class="detail-note">Most of the code is private for now; I'm happy to walk through any of it. <a href="../index.html#contact">Get in touch</a>.</p>
+
+</div>
+</main>
+
+<script src="../js/nav.js"></script>
+
+</body>
+</html>

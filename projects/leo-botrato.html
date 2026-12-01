@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leo BOTrato | Artur Introvini</title>
+  <meta name="description" content="A Discord bot that tracks a friend group's Dota 2 matches and follows games live, rebuilt from a vibe-coded monolith into a designed system.">
+  <link rel="stylesheet" href="../css/style.css?v=10">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <script>(function(){var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.classList.add(t);}());</script>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<nav aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-brand">artur<span>.</span>introvini</a>
+    <ul class="nav-links" role="list">
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+    <button id="burger" class="burger" aria-label="Open navigation menu" aria-expanded="false">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
+      </svg>
+    </button>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode">
+      <svg class="icon-sun icon-other" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364-.707.707M6.343 17.657l-.707.707m12.728 0-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/>
+      </svg>
+      <svg class="icon-moon icon-current" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"/>
+      </svg>
+    </button>
+  </div>
+  <div id="mobile-menu" class="mobile-menu" hidden>
+    <ul role="list">
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main-content">
+<div class="project-page">
+
+  <a href="../index.html#projects" class="back-link">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/></svg>
+    Back to Projects
+  </a>
+
+  <header class="detail-intro">
+    <span class="detail-status">In production · active</span>
+    <h1>Leo BOTrato</h1>
+    <p class="detail-lead">A Discord bot that tracks a friend group's Dota 2 performance and follows Leo's matches live. It began as a vibe-coded monolith and is being rebuilt, on purpose, into a designed system where every decision is written down.</p>
+    <div class="tag-list"><span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span></div>
+  </header>
+
+  <div class="stat-grid"><div class="stat"><b>488</b><span>automated tests</span></div><div class="stat"><b>11</b><span>Architecture Decision Records</span></div><div class="stat"><b>18,000</b><span>lines of Python</span></div></div>
+
+  <section class="section detail-body">
+    <h2 class="section-title">What it does</h2>
+<ul>
+  <li>Ingests the group's ranked and Battle Cup matches from the OpenDota API, self-throttled, into a local SQLite database.</li>
+  <li>A <code>/leo</code> hub with player panels (Overview, Heroes, Impact, Behavior, Mechanics, Trends, Matches) and group panels (Leaderboard, Records, Positions, Duos, Digest, Bets).</li>
+  <li>Weekly and monthly digests posted on a schedule, with awards, and charts such as win rates, rank lines, activity heatmaps and word clouds.</li>
+  <li>Works out who really played on shared accounts, and applies leaver and pardon rules to every win rate.</li>
+  <li>Live side: follows a player's Steam presence from queue to result, posts one match message that is edited in place, drives the game client to spectate, and streams the match through OBS.</li>
+  <li>Catch-up: matches missed while the server was off are posted afterwards, in order.</li>
+  <li>English and Brazilian Portuguese.</li>
+</ul>
+  </section>
+
+  <section class="section detail-body">
+    <h2 class="section-title">How it is built and checked</h2>
+<p>Every push and pull request runs the test suite, the linter (ruff) and the type checker (basedpyright) in a container that is identical on the laptop, the server and GitHub Actions. Actions are pinned by commit, pre-commit hooks run locally, and existing lint and type findings are baselined so anything new fails the build.</p>
+<p>The design is written down: 11 Architecture Decision Records, a C4 architecture model, a glossary, a system map and a running engineering journal.</p>
+  </section>
+
+  <section class="section detail-body">
+    <h2 class="section-title">How it runs</h2>
+<p>In production on a home Linux server as a systemd service, with a separate staging service, nightly database backups and a heartbeat that raises an alert when the bot goes down.</p>
+  </section>
+
+  <section class="section detail-body">
+    <h2 class="section-title">What it shows</h2>
+<p>Software architecture, operating a real service, and the move from vibe coding to engineering discipline. The journey from a monolith to a designed system is the point of the project.</p>
+<p><strong>Status:</strong> active, with the rework still in progress.</p>
+  </section>
+
+  <p class="detail-note">Most of the code is private for now; I'm happy to walk through any of it. <a href="../index.html#contact">Get in touch</a>.</p>
+
+</div>
+</main>
+
+<script src="../js/nav.js"></script>
+
+</body>
+</html>

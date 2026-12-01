@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SNES God Cartridge | Artur Introvini</title>
+  <meta name="description" content="A custom Super Nintendo cartridge with a microcontroller inside, and the original game that runs on it: electronics, firmware, assembly, Rust and a playable browser demo.">
+  <link rel="stylesheet" href="../css/style.css?v=10">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <script>(function(){var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.classList.add(t);}());</script>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<nav aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-brand">artur<span>.</span>introvini</a>
+    <ul class="nav-links" role="list">
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+    <button id="burger" class="burger" aria-label="Open navigation menu" aria-expanded="false">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
+      </svg>
+    </button>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode">
+      <svg class="icon-sun icon-other" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364-.707.707M6.343 17.657l-.707.707m12.728 0-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/>
+      </svg>
+      <svg class="icon-moon icon-current" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"/>
+      </svg>
+    </button>
+  </div>
+  <div id="mobile-menu" class="mobile-menu" hidden>
+    <ul role="list">
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main-content">
+<div class="project-page">
+
+  <a href="../index.html#projects" class="back-link">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/></svg>
+    Back to Projects
+  </a>
+
+  <header class="detail-intro">
+    <span class="detail-status">Platform stage · in development</span>
+    <h1>SNES God Cartridge</h1>
+    <p class="detail-lead">An original Super Nintendo game and the custom cartridge that runs it. A modern microcontroller inside the cartridge runs the game, while the stock console works as the screen and speaker. The cartridge is also a platform: later games can be added, and a native PC build of the same game core is planned for Steam. I am building every layer, directing AI coding agents under written rules.</p>
+    <div class="tag-list"><span class="tag">Rust</span><span class="tag">C</span><span class="tag">65816 assembly</span><span class="tag">RP2350</span><span class="tag">WebAssembly</span></div>
+    <div class="btn-group detail-actions"><a class="btn btn-primary" href="../snes-sandbox.html">Play the movement sandbox</a><a class="btn btn-secondary" href="project-constellation.html">See the game's design</a></div>
+  </header>
+
+  <div class="stat-grid"><div class="stat"><b>62</b><span>Architecture Decision Records</span></div><div class="stat"><b>375+</b><span>automated tests</span></div><div class="stat"><b>11</b><span>replays that match on 4 builds</span></div><div class="stat"><b>100+</b><span>merged pull requests</span></div></div>
+
+  <section class="section detail-body">
+    <h2 class="section-title">The electronics</h2>
+<p>The chosen design is an RP2350B microcontroller on the console's cartridge bus, using its programmable I/O to talk to the console, plus a wireless radio module. It was picked from written comparisons of candidate chips, and it replaced an earlier design built around a different microcontroller and an FPGA, which is archived.</p>
+<p>Each electronics choice (bus voltage, the console's lockout chip, storage, radio, USB-C) is a numbered decision record with its reasons. Hardware facts must name their source, and anything not yet verified is labelled as such.</p>
+<p><strong>Honest status:</strong> no schematic or board exists yet for this design. The first development boards are in Canada until 2027, so the game is being built first against a model of the cartridge.</p>
+  </section>
+
+  <section class="section detail-body">
+    <h2 class="section-title">The software, in four layers</h2>
+<ul>
+  <li><strong>The console side:</strong> a shell in 65816 assembly (ca65) that the Super Nintendo itself runs.</li>
+  <li><strong>The cart firmware:</strong> a C platform layer, built both as a plugin for the development emulator and as a harness that runs on an emulated RP2350.</li>
+  <li><strong>The game core:</strong> Rust with no standard library and no heap, fixed-point maths and float use denied by lint. The same core is built for the cartridge, a native PC host (SDL3) and the browser (WebAssembly).</li>
+  <li><strong>The tools:</strong> a Python asset pipeline from indexed PNG and Tiled maps, a Tiled extension that shows memory, palette and sprite budgets while editing, a live-reloaded tuning file and a debug overlay.</li>
+</ul>
+  </section>
+
+  <section class="section detail-body">
+    <h2 class="section-title">Building a cartridge game without the cartridge</h2>
+<p>The development emulator is a private fork of an existing SNES emulator, extended with a model of the cartridge. The game core is deterministic, so a recorded input replay must give the same final state hash everywhere. Eleven replays are checked on the dev emulator, on an emulated RP2350, in the PC build and in the WebAssembly build.</p>
+<ul>
+  <li>The PC renderer is compared pixel for pixel against frames from the dev emulator.</li>
+  <li>Cycle budgets are measured from headless replays, and the build fails when DMA or HDMA use goes over the limit.</li>
+  <li>Movement was fitted against recorded traces of a classic 16-bit platformer's physics, then adjusted by feel.</li>
+</ul>
+<p>The browser demo on this site is that same core, compiled to WebAssembly.</p>
+  </section>
+
+  <section class="section detail-body">
+    <h2 class="section-title">How the work is run</h2>
+<ul>
+  <li>62 decision records, 21 dated research notes and a glossary, with the roadmap as a pinned issue whose sub-issues are epics and stories (130+ issues in total).</li>
+  <li>One issue is one branch is one squash-merged pull request, with gitmoji commit messages.</li>
+  <li>AI coding agents work under written rules: decisions are settled with me first, one question at a time and recorded before the next; each task is sized for one fresh session; agents merge their own pull requests only after the checks pass; and anything that depends on feel waits for my sign-off.</li>
+  <li>Checks run locally rather than in CI for this project.</li>
+</ul>
+  </section>
+
+  <section class="section detail-body">
+    <h2 class="section-title">Where it stands</h2>
+<p>The movement sandbox milestone (scrolling, collision, the moveset, weapons, enemies, HUD and cartridge audio) was finished in November 2026. Next are the level tools, then a vertical slice (a beach-to-forest area with a mini-boss, and a cave with a boss fight), then production and a Steam launch, with the cartridge boards when they arrive.</p>
+<p>The game itself is designed in <a href="project-constellation.html">Project Constellation</a>. The art in the sandbox is placeholder, and its music and sounds are CC0 stand-ins.</p>
+  </section>
+
+  <p class="detail-note">Most of the code is private for now; I'm happy to walk through any of it. <a href="../index.html#contact">Get in touch</a>.</p>
+
+</div>
+</main>
+
+<script src="../js/nav.js"></script>
+
+</body>
+</html>

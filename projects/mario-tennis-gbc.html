@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mario Tennis GBC: the level-up system, decoded | Artur Introvini</title>
+  <meta name="description" content="Reverse engineered the hidden stat system of a 2001 Game Boy Color game and turned it into a calculator and build optimizer players can use.">
+  <link rel="stylesheet" href="../css/style.css?v=10">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <script>(function(){var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.classList.add(t);}());</script>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<nav aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-brand">artur<span>.</span>introvini</a>
+    <ul class="nav-links" role="list">
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+    <button id="burger" class="burger" aria-label="Open navigation menu" aria-expanded="false">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
+      </svg>
+    </button>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode">
+      <svg class="icon-sun icon-other" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364-.707.707M6.343 17.657l-.707.707m12.728 0-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/>
+      </svg>
+      <svg class="icon-moon icon-current" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"/>
+      </svg>
+    </button>
+  </div>
+  <div id="mobile-menu" class="mobile-menu" hidden>
+    <ul role="list">
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main-content">
+<div class="project-page">
+
+  <a href="../index.html#projects" class="back-link">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/></svg>
+    Back to Projects
+  </a>
+
+  <header class="detail-intro">
+    <span class="detail-status">Complete</span>
+    <h1>Mario Tennis GBC: the level-up system, decoded</h1>
+    <p class="detail-lead">I reverse engineered the hidden stat system of Mario Tennis for the Game Boy Color (2001) from a ROM dumped from my own cartridge, and turned the result into a calculator, a build optimizer and a character's-best page that players can use.</p>
+    <div class="tag-list"><span class="tag">Reverse engineering</span><span class="tag">Ghidra</span><span class="tag">MCP</span><span class="tag">JavaScript</span></div>
+    <div class="btn-group detail-actions"><a class="btn btn-primary" href="../mario-tennis-gbc.html">Open the calculator</a></div>
+  </header>
+
+  <div class="stat-grid"><div class="stat"><b>11</b><span>stats, exactly modelled</span></div><div class="stat"><b>4</b><span>characters</span></div><div class="stat"><b>44</b><span>threshold tables extracted</span></div><div class="stat"><b>3 days</b><span>seven working sessions</span></div></div>
+
+  <section class="section detail-body">
+    <h2 class="section-title">What I found</h2>
+<ul>
+  <li>An exact formula for all 11 stats of all 4 characters, equipment included, checked against the running game (which caught an off-by-one in the first version).</li>
+  <li>The "stat decay" players had noticed for years is not a separate mechanic. There is no decay routine: every level adds a penalty to the categories you did not invest in.</li>
+  <li>The arrow preview on the level-up screen is a full simulation: the game spends the points on a copy of the character, reads the result, then rolls everything back.</li>
+  <li>Each character's hidden affinities, measured. For example, Harry needs 17 straight points in Speed to max it, the hardest grind in the game.</li>
+</ul>
+  </section>
+
+  <section class="section detail-body">
+    <h2 class="section-title">How it was done</h2>
+<p>Three days, seven working sessions, alternating between reading the game's code and watching it run.</p>
+<ul>
+  <li><strong>Ghidra</strong> with the GhidraBoy extension, for disassembly and decompilation of the console's SM83 CPU.</li>
+  <li><strong>GhidraMCP</strong>, LaurieWired's bridge, connected to Claude Code so the AI could decompile functions, follow cross-references and rename symbols in Ghidra. I set it up by hand from its 1.4 release, before it shipped inside a ready-made reverse-engineering bundle.</li>
+  <li><strong>BGB</strong>, an accurate emulator, for memory searches and write watchpoints on the running game.</li>
+</ul>
+<p>The loop: the AI walked the code statically and flagged the exact bytes or addresses that needed checking at runtime. I checked them in the emulator and reported back, and the analysis continued from confirmed data.</p>
+  </section>
+
+  <section class="section detail-body">
+    <h2 class="section-title">The tools it produced</h2>
+<p>A stat calculator, a brute-force build optimizer and a "character's best" page, all in JavaScript and running in the browser. The ROM itself is not published.</p>
+  </section>
+
+  <section class="section detail-body">
+    <h2 class="section-title">What it shows</h2>
+<p>A finished project, early hands-on use of MCP with a real tool, and disciplined static and dynamic verification: nothing the AI claimed was kept until it had been checked in the emulator.</p>
+  </section>
+
+  <p class="detail-note">Most of the code is private for now; I'm happy to walk through any of it. <a href="../index.html#contact">Get in touch</a>.</p>
+
+</div>
+</main>
+
+<script src="../js/nav.js"></script>
+
+</body>
+</html>
