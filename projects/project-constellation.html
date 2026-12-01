@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Project Constellation | Artur Introvini</title>
-  <meta name="description" content="The design of the first game for the cartridge: an action platformer with metroidvania structure, turned from voice notes into recorded decisions.">
+  <meta name="description" content="The design of the first game for the cartridge, worked out from voice notes into recorded decisions.">
   <link rel="stylesheet" href="../css/style.css?v=10">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
   <script>(function(){var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.classList.add(t);}());</script>
@@ -53,42 +53,26 @@
   <header class="detail-intro">
     <span class="detail-status">In design</span>
     <h1>Project Constellation</h1>
-    <p class="detail-lead">The design of the first original game for the god cartridge: an action platformer with metroidvania structure, and the first of a series. This repository holds what the game is. The engine and the game's code stay with the cartridge project.</p>
+    <p class="detail-lead">The first original game for the cartridge: an action platformer with metroidvania structure, and the first of a series. I think best out loud, so the design starts as voice notes and this repository turns them into decisions.</p>
     <div class="tag-list"><span class="tag">Game design</span><span class="tag">ADRs</span><span class="tag">Project planning</span></div>
     <div class="btn-group detail-actions"><a class="btn btn-secondary" href="snes-god-cartridge.html">The cartridge project</a><a class="btn btn-secondary" href="../snes-sandbox.html">Play the movement sandbox</a></div>
   </header>
 
-  <div class="stat-grid"><div class="stat"><b>10</b><span>decision records</span></div><div class="stat"><b>14</b><span>design documents</span></div><div class="stat"><b>37</b><span>tickets</span></div></div>
 
   <section class="section detail-body">
-    <h2 class="section-title">What the repository holds</h2>
-<p>The world, characters, armors, progression, bosses, music and story of the game, written down so that decisions can be traced. Game terms live in a single glossary. Game code stays in <a href="snes-god-cartridge.html">SNES God Cartridge</a> until the cartridge's limits (area sizes, loading speed, traversal speed) have been benchmarked, because SNES games are tightly coupled to their hardware.</p>
+    <h2 class="section-title">From ideas to decisions</h2>
+<p>Voice notes are kept exactly as spoken, then organized into design notes. Only settled choices become decision records. When I change my mind the record says so and why: after trying the movement sandbox, I moved the wall moves out of the starting kit and into the first leg upgrade.</p>
   </section>
 
   <section class="section detail-body">
-    <h2 class="section-title">From voice notes to decisions</h2>
-<p>The raw input is my voice notes and their transcripts, kept unedited and dated. They are organized into design notes, which count as directions, not decisions. A decision becomes a dated decision record that points to the issue it settled.</p>
-<p>Records are amended instead of silently overridden. For example, after trying the movement sandbox I moved the wall moves out of the starting kit and into the first leg upgrade of the armors, and the original decision record carries that amendment and its reason.</p>
+    <h2 class="section-title">One question at a time</h2>
+<p>Open questions are tickets. Each is answered with its effect on the player spelled out: what they would notice, and how it changes feel, pacing or difficulty.</p>
   </section>
 
   <section class="section detail-body">
-    <h2 class="section-title">Settling one question at a time</h2>
-<p>Open design questions are charted as a map of tickets. Each is settled in a short decision session, one question per turn with a recommendation attached, and every question says what a player would notice: how it changes feel, pacing, exploration or difficulty. The answer is recorded before the next question starts.</p>
-  </section>
-
-  <section class="section detail-body">
-    <h2 class="section-title">The boundary with the engine</h2>
-<ul>
-  <li>When a game decision is accepted, the same session writes the implementation story in the engine repository, linked across the two repositories with a native blocked-by link.</li>
-  <li>A hardware limit nobody has measured is an open question, not a guess: it becomes a ticket that points at engine work.</li>
-  <li>A game decision that conflicts with a platform decision says so and reopens it, instead of overriding it.</li>
-  <li>Gameplay prototypes live in the engine repository, so a design can be checked in the playable sandbox.</li>
-</ul>
-  </section>
-
-  <section class="section detail-body">
-    <h2 class="section-title">Where it stands</h2>
-<p>In design. The repository has no game code of its own; the first playable is the movement sandbox in the cartridge project. The story, characters and world details are kept private for now.</p>
+    <h2 class="section-title">Staying in step with the engine</h2>
+<p>A game decision becomes a task in the engine repository, and a limit nobody has measured is an open question instead of a guess. Gameplay ideas are tried in the playable sandbox before they are locked in.</p>
+<p>The repository has no game code yet, and the story and characters stay private for now.</p>
   </section>
 
   <p class="detail-note">Most of the code is private for now; I'm happy to walk through any of it. <a href="../index.html#contact">Get in touch</a>.</p>

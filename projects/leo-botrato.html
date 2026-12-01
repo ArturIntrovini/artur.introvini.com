@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Leo BOTrato | Artur Introvini</title>
-  <meta name="description" content="A Discord bot that tracks a friend group's Dota 2 matches and follows games live, rebuilt from a vibe-coded monolith into a designed system.">
+  <meta name="description" content="A Discord bot for a friend group's Dota 2 matches. It started as a quick vibe-coded monolith; I rebuilt it properly once I saw where that approach breaks.">
   <link rel="stylesheet" href="../css/style.css?v=10">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
   <script>(function(){var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.classList.add(t);}());</script>
@@ -53,40 +53,29 @@
   <header class="detail-intro">
     <span class="detail-status">In production · active</span>
     <h1>Leo BOTrato</h1>
-    <p class="detail-lead">A Discord bot that tracks a friend group's Dota 2 performance and follows Leo's matches live. It began as a vibe-coded monolith and is being rebuilt, on purpose, into a designed system where every decision is written down.</p>
+    <p class="detail-lead">A Discord bot that tracks a friend group's Dota 2 matches and follows Leo's games live. The first version was vibe coded and grew into a monolith. The rebuild is about doing it deliberately: working out why each choice is made and writing that down.</p>
     <div class="tag-list"><span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span></div>
   </header>
 
-  <div class="stat-grid"><div class="stat"><b>488</b><span>automated tests</span></div><div class="stat"><b>11</b><span>Architecture Decision Records</span></div><div class="stat"><b>18,000</b><span>lines of Python</span></div></div>
 
   <section class="section detail-body">
-    <h2 class="section-title">What it does</h2>
+    <h2 class="section-title">Getting the numbers right</h2>
 <ul>
-  <li>Ingests the group's ranked and Battle Cup matches from the OpenDota API, self-throttled, into a local SQLite database.</li>
-  <li>A <code>/leo</code> hub with player panels (Overview, Heroes, Impact, Behavior, Mechanics, Trends, Matches) and group panels (Leaderboard, Records, Positions, Duos, Digest, Bets).</li>
-  <li>Weekly and monthly digests posted on a schedule, with awards, and charts such as win rates, rank lines, activity heatmaps and word clouds.</li>
-  <li>Works out who really played on shared accounts, and applies leaver and pardon rules to every win rate.</li>
-  <li>Live side: follows a player's Steam presence from queue to result, posts one match message that is edited in place, drives the game client to spectate, and streams the match through OBS.</li>
-  <li>Catch-up: matches missed while the server was off are posted afterwards, in order.</li>
-  <li>English and Brazilian Portuguese.</li>
+  <li>Accounts get shared, so it works out who actually played each match before counting it.</li>
+  <li>Leaver and pardon rules are applied to every win rate, so a stat means what people assume it means.</li>
+  <li>Weekly and monthly digests with awards, charts, and a stats hub in English and Brazilian Portuguese.</li>
 </ul>
   </section>
 
   <section class="section detail-body">
-    <h2 class="section-title">How it is built and checked</h2>
-<p>Every push and pull request runs the test suite, the linter (ruff) and the type checker (basedpyright) in a container that is identical on the laptop, the server and GitHub Actions. Actions are pinned by commit, pre-commit hooks run locally, and existing lint and type findings are baselined so anything new fails the build.</p>
-<p>The design is written down: 11 Architecture Decision Records, a C4 architecture model, a glossary, a system map and a running engineering journal.</p>
+    <h2 class="section-title">Live matches</h2>
+<p>It follows a player from queue to result and keeps a single message updated in place, instead of flooding the channel. It also streams the match and drives the game client to spectate. Matches missed while the server was off are posted afterwards, in order.</p>
   </section>
 
   <section class="section detail-body">
-    <h2 class="section-title">How it runs</h2>
-<p>In production on a home Linux server as a systemd service, with a separate staging service, nightly database backups and a heartbeat that raises an alert when the bot goes down.</p>
-  </section>
-
-  <section class="section detail-body">
-    <h2 class="section-title">What it shows</h2>
-<p>Software architecture, operating a real service, and the move from vibe coding to engineering discipline. The journey from a monolith to a designed system is the point of the project.</p>
-<p><strong>Status:</strong> active, with the rework still in progress.</p>
+    <h2 class="section-title">Treated like a real service</h2>
+<p>It runs on a home Linux server with a staging copy, nightly backups and an alert when it goes down. Tests, linter and type checker run in the same container on my laptop, the server and GitHub Actions, so a green check means the same thing everywhere.</p>
+<p>Design decisions are written down with their reasons (decision records, an architecture model, a journal), so a later change doesn't depend on anyone's memory, including mine.</p>
   </section>
 
   <p class="detail-note">Most of the code is private for now; I'm happy to walk through any of it. <a href="../index.html#contact">Get in touch</a>.</p>
