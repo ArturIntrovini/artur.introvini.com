@@ -79,6 +79,28 @@
       </div>
 
       <div class="project-card">
+        <span class="status">Platform stage · in development</span>
+        <h3>SNES God Cartridge</h3>
+        <p>A custom Super Nintendo cartridge with a modern microcontroller inside that runs the game, while the stock console works as the screen and speaker. It is also a platform: later games can be added, and a native PC build of the same game core is planned for Steam. I am building every layer: the electronics design, the cart firmware, the code the console itself runs, the game core and the tooling.</p>
+        <ul class="highlights">
+          <li>Electronics: an RP2350B microcontroller on the console's cartridge bus and a wireless radio, chosen from written comparisons. The boards are still in Canada, so the game is built first against a model of the cartridge inside a forked emulator</li>
+          <li>Firmware and software across four layers: 65816 assembly on the console, C cart firmware, a heap-free fixed-point Rust game core, and Python asset tools fed by PNG and Tiled files</li>
+          <li>Verified without hardware: 11 recorded replays give the same state hash on the emulator, an emulated RP2350, the PC build and the browser build, and cycle budgets measured from them fail the build when exceeded</li>
+          <li>Run as a written process: 62 Architecture Decision Records, 130+ issues grouped into epics and stories, one squash-merged pull request per issue, and AI coding agents working under written rules, with my sign-off on every decision and on how the game feels</li>
+        </ul>
+        <div class="tag-list">
+          <span class="tag">Rust</span>
+          <span class="tag">C</span>
+          <span class="tag">65816 assembly</span>
+          <span class="tag">RP2350</span>
+          <span class="tag">WebAssembly</span>
+        </div>
+        <div class="project-links">
+          <a href="snes-sandbox.html">Play the movement sandbox</a>
+        </div>
+      </div>
+
+      <div class="project-card">
         <span class="status">Prototype validated · paused</span>
         <h3>Scout XIV</h3>
         <p>A wireless controller for Final Fantasy XIV: firmware, web configurator, PCB and shell design. Built on the open-source GP2040-CE firmware; the wireless link, device roles, PS5 dock, configurator redesign and hardware are my additions.</p>
@@ -94,26 +116,6 @@
           <span class="tag">nRF24</span>
           <span class="tag">React</span>
           <span class="tag">KiCad</span>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <span class="status">In development</span>
-        <h3><a href="snes-sandbox.html">Original SNES game: movement sandbox</a></h3>
-        <p>An original Super Nintendo game, in development. Its movement sandbox runs in the browser: the same Rust game core as the native build, compiled to WebAssembly.</p>
-        <ul class="highlights">
-          <li>A no_std, heap-free, fixed-point Rust core with a renderer that reproduces the SNES picture pixel for pixel</li>
-          <li>Recorded replays give the same state hash in every build, the WebAssembly one included</li>
-          <li>Cart audio mixed in software: ADPCM clips, music sections switched by game events</li>
-        </ul>
-        <div class="tag-list">
-          <span class="tag">Rust</span>
-          <span class="tag">WebAssembly</span>
-          <span class="tag">65816</span>
-          <span class="tag">SNES</span>
-        </div>
-        <div class="project-links">
-          <a href="snes-sandbox.html">Play the sandbox</a>
         </div>
       </div>
 
@@ -157,13 +159,13 @@
       </div>
 
       <div class="project-card">
-        <span class="status">In daily use</span>
+        <span class="status">Working</span>
         <h3>Concierge</h3>
         <p>A local advisor that chooses AI models from evidence instead of hype, and answers questions like "would 48 GB of VRAM be enough?"</p>
         <ul class="highlights">
           <li>AI news is used only to discover models; the facts come from LMArena rankings, the HuggingFace and GitHub APIs, and reports from people running them</li>
           <li>Hype sources can only file claims, never facts; 584 models tracked across 12 categories</li>
-          <li>Runs fully locally on Ollama and refreshes daily</li>
+          <li>Runs fully locally on Ollama, with no paid API calls</li>
         </ul>
         <div class="tag-list">
           <span class="tag">Python</span>
@@ -174,21 +176,20 @@
       </div>
 
       <div class="project-card">
-        <span class="status">In production</span>
-        <h3>AI customer-service assistant</h3>
-        <p>An early-stage startup with friends, building AI products for small businesses. The first target client is a music school (instrument and singing lessons).</p>
+        <span class="status">In design</span>
+        <h3>Project Constellation</h3>
+        <p>The first original game for the god cartridge: an action platformer with metroidvania structure, and the first of a series. This repository holds what the game is (world, characters, armors, progression, bosses and story), while the engine and the game's code stay with the cartridge project.</p>
         <ul class="highlights">
-          <li>A WhatsApp assistant on the Claude API, with an admin panel for the front desk</li>
-          <li>My part: conversation QA for each release, logging bugs, gaps and suggestions, then a merged fix based on the findings</li>
+          <li>Design turned into decisions: raw voice notes kept untouched as dated sources, organized into 14 design documents and a game glossary, then settled as 10 decision records</li>
+          <li>Open questions charted as a map of tickets and settled one at a time, each answer recorded before the next question</li>
+          <li>A clear hand-off: every accepted game decision becomes an implementation story in the engine repository, linked across the two, and the playable sandbox is used to check how it feels</li>
         </ul>
         <div class="tag-list">
-          <span class="tag">Claude API</span>
-          <span class="tag">TypeScript</span>
-          <span class="tag">React</span>
-          <span class="tag">Firebase</span>
+          <span class="tag">Game design</span>
+          <span class="tag">ADRs</span>
+          <span class="tag">Project planning</span>
         </div>
       </div>
-
 
     </div>
   </div>
