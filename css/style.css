@@ -151,6 +151,9 @@ main {
   margin-bottom: 1rem;
 }
 
+#about .section p { color: var(--muted); max-width: 680px; margin-bottom: 1rem; }
+#about .section p strong { color: var(--text); }
+
 .btn-group {
   display: flex;
   gap: 1rem;
