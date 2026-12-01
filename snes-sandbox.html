@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SNES game: movement sandbox | Artur Introvini</title>
   <meta name="description" content="Play the movement sandbox of an original SNES game in development, running in the browser from the same Rust game core.">
-  <link rel="stylesheet" href="css/style.css?v=10">
+  <link rel="stylesheet" href="css/style.css?v=11">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>?</text></svg>">
   <script>(function(){var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.classList.add(t);}());</script>
   <style>
@@ -72,11 +72,12 @@
         <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
       </svg>
     </button>
+    <button id="lang-toggle" class="lang-toggle" type="button" data-i18n-skip aria-label="Language: English (click for Português)" title="Language: English (click for Português)"><span class="lang-flag" aria-hidden="true">🇺🇸</span><span class="lang-code">EN</span></button>
     <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode">
-      <svg class="icon-sun icon-other" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+      <svg class="icon-sun icon-current" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364-.707.707M6.343 17.657l-.707.707m12.728 0-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/>
       </svg>
-      <svg class="icon-moon icon-current" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+      <svg class="icon-moon icon-other" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"/>
       </svg>
     </button>
@@ -125,6 +126,8 @@
 </div>
 </main>
 
+<script src="js/i18n.pt.js"></script>
+<script src="js/i18n.js"></script>
 <script type="module">
   import { startGodcart } from "./snes-sandbox/godcart.js";
   var start = document.getElementById('start');
@@ -132,13 +135,13 @@
   var status = document.getElementById('status');
   start.addEventListener('click', async function() {
     start.disabled = true;
-    start.textContent = 'Loading...';
+    start.textContent = i18n.t('Loading...');
     try {
       var game = await startGodcart({ canvas: canvas, base: 'snes-sandbox/' });
       start.remove();
-      if (!game.audio) status.textContent = 'This browser gave no audio; the game runs without sound.';
+      if (!game.audio) status.textContent = i18n.t('This browser gave no audio; the game runs without sound.');
     } catch (e) {
-      start.textContent = 'Could not start: ' + e.message;
+      start.textContent = i18n.t('Could not start:') + ' ' + e.message;
     }
   });
   canvas.addEventListener('click', function() { canvas.focus(); });
@@ -158,13 +161,13 @@ function updateThemeButton() {
   var btn = document.getElementById('theme-toggle');
   if (!btn) return;
   var dark = isDark();
-  btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+  btn.setAttribute('aria-label', i18n.t(dark ? 'Switch to light mode' : 'Switch to dark mode'));
   var sun = btn.querySelector('.icon-sun');
   var moon = btn.querySelector('.icon-moon');
-  sun.classList.toggle('icon-current', dark);
-  sun.classList.toggle('icon-other', !dark);
-  moon.classList.toggle('icon-current', !dark);
-  moon.classList.toggle('icon-other', dark);
+  sun.classList.toggle('icon-current', !dark);
+  sun.classList.toggle('icon-other', dark);
+  moon.classList.toggle('icon-current', dark);
+  moon.classList.toggle('icon-other', !dark);
 }
 function toggleTheme() {
   var dark = isDark();
@@ -179,7 +182,7 @@ function toggleMenu() {
   var willOpen = menu.hidden;
   menu.hidden = !willOpen;
   burger.setAttribute('aria-expanded', String(willOpen));
-  burger.setAttribute('aria-label', willOpen ? 'Close navigation menu' : 'Open navigation menu');
+  burger.setAttribute('aria-label', i18n.t(willOpen ? 'Close navigation menu' : 'Open navigation menu'));
 }
 document.getElementById('theme-toggle').addEventListener('click', function(e) {
   toggleTheme(); if (e.detail > 0) this.blur();
@@ -191,6 +194,11 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', fun
   if (!localStorage.getItem('theme')) updateThemeButton();
 });
 updateThemeButton();
+document.addEventListener('sitelangchange', function() {
+  updateThemeButton();
+  var burger = document.getElementById('burger');
+  burger.setAttribute('aria-label', i18n.t(burger.getAttribute('aria-expanded') === 'true' ? 'Close navigation menu' : 'Open navigation menu'));
+});
 </script>
 
 </body>

@@ -7,13 +7,13 @@ function updateThemeButton() {
   var btn = document.getElementById('theme-toggle');
   if (!btn) return;
   var dark = isDark();
-  btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+  btn.setAttribute('aria-label', i18n.t(dark ? 'Switch to light mode' : 'Switch to dark mode'));
   var sun = btn.querySelector('.icon-sun');
   var moon = btn.querySelector('.icon-moon');
-  sun.classList.toggle('icon-current', dark);
-  sun.classList.toggle('icon-other', !dark);
-  moon.classList.toggle('icon-current', !dark);
-  moon.classList.toggle('icon-other', dark);
+  sun.classList.toggle('icon-current', !dark);
+  sun.classList.toggle('icon-other', dark);
+  moon.classList.toggle('icon-current', dark);
+  moon.classList.toggle('icon-other', !dark);
 }
 function toggleTheme() {
   var dark = isDark();
@@ -28,7 +28,7 @@ function toggleMenu() {
   var willOpen = menu.hidden;
   menu.hidden = !willOpen;
   burger.setAttribute('aria-expanded', String(willOpen));
-  burger.setAttribute('aria-label', willOpen ? 'Close navigation menu' : 'Open navigation menu');
+  burger.setAttribute('aria-label', i18n.t(willOpen ? 'Close navigation menu' : 'Open navigation menu'));
 }
 document.getElementById('theme-toggle').addEventListener('click', function(e) {
   toggleTheme(); if (e.detail > 0) this.blur();
@@ -40,3 +40,8 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', fun
   if (!localStorage.getItem('theme')) updateThemeButton();
 });
 updateThemeButton();
+document.addEventListener('sitelangchange', function() {
+  updateThemeButton();
+  var burger = document.getElementById('burger');
+  burger.setAttribute('aria-label', i18n.t(burger.getAttribute('aria-expanded') === 'true' ? 'Close navigation menu' : 'Open navigation menu'));
+});
