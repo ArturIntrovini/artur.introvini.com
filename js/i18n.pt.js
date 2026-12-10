@@ -63,7 +63,7 @@ window.I18N_PT = {
   "Move": "Mover",
   "Jump": "Pular",
   "Weapons": "Armas",
-  "Travel to the other area": "Ir para a outra área",
+  "Area select (W/S choose, K or Enter picks, J closes)": "Seleção de área (W/S escolhem, K ou Enter confirma, J fecha)",
   "Bottom button jumps, right dashes, left and top are the weapons": "O botão de baixo pula, o da direita faz dash, o da esquerda e o de cima são as armas",
   "Loading...": "Carregando...",
   "Could not start:": "Não foi possível iniciar:",
